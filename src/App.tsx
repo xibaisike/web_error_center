@@ -28,6 +28,9 @@ const mockErrorSchema = {
   action: 'buyService',
 } as const
 
+const MOCK_FAILURE_RATE = 0.85
+const MAX_DISPLAYED_ERRORS = 5
+
 function isApiError(value: unknown): value is ApiError {
   if (!value || typeof value !== 'object') {
     return false
@@ -46,7 +49,7 @@ function isApiError(value: unknown): value is ApiError {
 function mockRequest(): Promise<void> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      const shouldFail = Math.random() < 0.85
+      const shouldFail = Math.random() < MOCK_FAILURE_RATE
 
       if (!shouldFail) {
         resolve()
@@ -70,7 +73,7 @@ function App() {
   const [selectedError, setSelectedError] = useState<ErrorRecord | null>(null)
   const [errorHistory, setErrorHistory] = useState<ErrorRecord[]>([])
 
-  const latestErrors = useMemo(() => errorHistory.slice(0, 5), [errorHistory])
+  const latestErrors = useMemo(() => errorHistory.slice(0, MAX_DISPLAYED_ERRORS), [errorHistory])
 
   const openErrorDrawer = (error: ErrorRecord) => {
     setSelectedError(error)
