@@ -82,7 +82,7 @@ function App() {
 
     try {
       await mockRequest()
-      toast.success('buyService 调用成功')
+      toast.success('接口调用成功（payment/buyService）')
     } catch (error) {
       const payload: ApiError = isApiError(error)
         ? error
